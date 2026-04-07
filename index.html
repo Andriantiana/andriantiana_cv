@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andriantiana RAKOTOSOA | Data Scientist & Formateur en Culture Data</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fc 0%, #e9eef5 100%);
+            color: #1a2a3a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header Hero */
+        .hero {
+            background: linear-gradient(135deg, #0f2b3d 0%, #1a4a6f 100%);
+            border-radius: 2rem;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "📊";
+            font-size: 18rem;
+            position: absolute;
+            right: -2rem;
+            bottom: -4rem;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.25rem;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .hero .badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: opacity 0.2s;
+        }
+
+        .contact-info a:hover { opacity: 0.8; }
+
+        /* Grid layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-left: 4px solid #1a4a6f;
+            padding-left: 1rem;
+            color: #0f2b3d;
+        }
+
+        .card-title i {
+            color: #1a4a6f;
+            font-size: 1.3rem;
+        }
+
+        /* Compétences */
+        .skill-tag {
+            display: inline-block;
+            background: #eef2ff;
+            color: #1a4a6f;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.25rem 0.4rem 0.25rem 0;
+        }
+
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        /* Expérience */
+        .exp-item {
+            margin-bottom: 1.6rem;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+            margin-bottom: 0.3rem;
+        }
+
+        .exp-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #0f2b3d;
+        }
+
+        .exp-company {
+            font-weight: 600;
+            color: #1a4a6f;
+        }
+
+        .exp-date {
+            font-size: 0.75rem;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+
+        .exp-desc {
+            font-size: 0.85rem;
+            color: #334155;
+            margin-top: 0.4rem;
+            padding-left: 0.5rem;
+            border-left: 2px solid #cbd5e1;
+        }
+
+        /* Résumé highlight */
+        .highlight {
+            background: linear-gradient(120deg, #fef9e3 0%, #fef9e3 40%, transparent 80%);
+            padding: 1rem;
+            border-radius: 1rem;
+            font-style: normal;
+            font-weight: 500;
+            color: #2c3e4e;
+        }
+
+        .recruiter-note {
+            background: #f0f9ff;
+            border-left: 4px solid #0f2b3d;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 2rem 1.5rem; }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: #5a6e7c;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .btn-github {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #0f2b3d;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-github:hover {
+            background: #1a4a6f;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Andriantiana RAKOTOSOA</h1>
+        <div class="tagline">
+            Data Scientist | Sales & Marketing Analytics
+            <span class="badge">🎓 Formateur en Culture Data</span>
+            <span class="badge">📈 Business-Driven</span>
+        </div>
+        <p style="max-width: 700px; margin-top: 0.5rem; opacity: 0.9;">
+            Aide les entreprises à transformer la data en décisions stratégiques. 
+            Passionné par le partage de connaissances : former, transmettre, démocratiser la data.
+        </p>
+        <div class="contact-info">
+            <a href="mailto:rakotosoa.tiana@yahoo.fr"><i class="fas fa-envelope"></i> rakotosoa.tiana@yahoo.fr</a>
+            <a href="https://www.linkedin.com/in/andriantiana-rakotosoa-936738148/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/Andriantiana"><i class="fab fa-github"></i> GitHub Portfolio</a>
+            <span><i class="fas fa-map-marker-alt"></i> Antananarivo, Madagascar</span>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <!-- Colonne gauche : Profil & Compétences -->
+        <div>
+            <!-- Résumé -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-user-astronaut"></i> <span>Pourquoi moi en tant que formateur ?</span>
+                </div>
+                <div class="highlight">
+                    <i class="fas fa-quote-left" style="margin-right: 6px; opacity: 0.6;"></i> 
+                    J'ai formé des équipes commerciales, managé des analystes et partagé ma veille technique. 
+                    La data n'a de valeur que si elle est comprise par tous. Mon approche : <strong>pédagogie, concret, impact métier</strong>.
+                </div>
+                <div class="recruiter-note">
+                    <i class="fas fa-star" style="color: #f5b042;"></i> 
+                    <strong>Avis recruteur</strong> : Double compétence technique & business + expérience prouvée en transmission de compétences. 
+                    Idéal pour former managers, équipes marketing et ventes à la culture data.
+                </div>
+            </div>
+
+            <!-- Compétences clés -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-code"></i> <span>Expertises techniques</span>
+                </div>
+                <div>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">R / RStudio</span>
+                    <span class="skill-tag">SQL / NoSQL</span>
+                    <span class="skill-tag">Power BI</span>
+                    <span class="skill-tag">Machine Learning</span>
+                    <span class="skill-tag">GIS / SIG</span>
+                    <span class="skill-tag">RPA / Automation</span>
+                    <span class="skill-tag">Forecasting</span>
+                    <span class="skill-tag">Bash / Shell</span>
+                    <span class="skill-tag">Deep Learning</span>
+                </div>
+            </div>
+
+            <!-- Langues -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-language"></i> <span>Langues</span>
+                </div>
+                <div class="lang-item"><span>🇲🇬 Malgache</span> <span>Natif</span></div>
+                <div class="lang-item"><span>🇬🇧 Anglais</span> <span>Natif / Bilingue</span></div>
+                <div class="lang-item"><span>🇫🇷 Français</span> <span>Natif / Bilingue</span></div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-certificate"></i> <span>Certifications</span>
+                </div>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 0.5rem;">✓ Bases de données relationnelles</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Maîtriser le shell Bash</li>
+                    <li style="margin-bottom: 0.5rem;">✓ NSI : les fondamentaux - Inria</li>
+                    <li>✓ Deep Learning</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Colonne droite : Expériences & Formations -->
+        <div>
+            <!-- Expérience récente -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-briefcase"></i> <span>Expériences clés en data & transmission</span>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="exp-title">Senior Data Analyst</span>
+                        <span class="exp-date">oct. 2024 - présent</span>
+                    </div>
+                    <div class="exp-company">Izili (PAYG · Énergie & services digitaux)</div>
+                    <div class="exp-desc">
+                        Pilotage stratégique via la data : analyse comportementale clients/agents, mitigation risque crédit, 
+                        automatisation dashboards Power BI, assurance qualité data. <strong>Formation interne des équipes à l'utilisation des KPIs</strong>.
+                    </div>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="exp-title">Head of management & performance</span>
+                        <span class="exp-date">déc. 2023 - sept. 2024</span>
+                    </div>
+                    <div class="exp-company">Orange Madagascar</div>
+                    <div class="exp-desc">
+                        Management d'une équipe d'analystes business. Pilotage de projets RPA, garantie de la qualité data,
+                        définition des priorités data. <strong>Animation de sessions de partage de compétences et montée en compétences data des équipes métier</strong>.
+                    </div>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="exp-title">Management & Performance Coordinator</span>
+                        <span class="exp-date">juin 2022 - nov. 2023</span>
+                    </div>
+                    <div class="exp-company">Orange Madagascar</div>
+                    <div class="exp-desc">
+                        Expert data analytics pour le département ventes. Conception de stratégies data-driven, machine learning, 
+                        enquêtes marché. <strong>Skill sharing : formation des collègues et mise à niveau continue</strong>.
+                    </div>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="exp-title">Marketing Study Manager</span>
+                        <span class="exp-date">janv. 2021 - mai 2022</span>
+                    </div>
+                    <div class="exp-company">GROUPE SIPROMAD (Industry, Finance, Tourism, Airlines)</div>
+                    <div class="exp-desc">
+                        Études de marché, veille concurrentielle, analyse data multi-sources. Conseil à la direction générale.
+                        Rôle de <strong>vulgarisateur data</strong> pour orienter les stratégies marketing.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formation académique -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-graduation-cap"></i> <span>Formation</span>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="exp-title">Maîtrise, Macro économie et modélisation</span>
+                        <span class="exp-date">2013 - 2014</span>
+                    </div>
+                    <div class="exp-company">Université d'Antananarivo</div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="exp-title">Licence, Modélisation statistique et économétrie</span>
+                        <span class="exp-date">2010 - 2013</span>
+                    </div>
+                    <div class="exp-company">Université d'Antananarivo</div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <span class="exp-title">Baccalauréat Scientifique (Maths/Physique-Chimie)</span>
+                        <span class="exp-date">2006 - 2009</span>
+                    </div>
+                    <div class="exp-company">Lycée Jean Joseph Rabearivelo</div>
+                </div>
+            </div>
+
+            <!-- Aptitude formateur -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-chalkboard-user"></i> <span>Pourquoi formateur en culture data ?</span>
+                </div>
+                <ul style="padding-left: 1.2rem; color: #2d3e50;">
+                    <li>🎯 <strong>Pédagogie terrain</strong> : j'ai formé des managers non techniques à lire et exploiter des KPIs.</li>
+                    <li>📊 <strong>Du technique au métier</strong> : Je traduis le machine learning en ROI business.</li>
+                    <li>🧠 <strong>Veille active</strong> : Certifications continues (Deep Learning, Bash, SQL).</li>
+                    <li>🗣️ <strong>Trilingue</strong> : Capacité à former en français, anglais et malgache.</li>
+                </ul>
+                <div style="margin-top: 1rem; background: #e6f7ec; border-radius: 1rem; padding: 0.8rem; font-size: 0.85rem;">
+                    <i class="fas fa-comment-dots"></i> <strong>Disponible pour :</strong> ateliers data literacy, formation Data pour managers, mise en place de KPIs, storytelling avec données.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer avec lien GitHub -->
+    <footer>
+        <a href="https://github.com/Andriantiana" class="btn-github"><i class="fab fa-github"></i> Voir le code source sur GitHub</a>
+        <p style="margin-top: 1rem;">© 2026 Andriantiana Rakotosoa — CV interactif pour candidature en tant que formateur en culture data</p>
+    </footer>
+</div>
+</body>
+</html>
